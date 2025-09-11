@@ -1,0 +1,87 @@
+name: go.lab.delay-task.producer
+
+services:
+
+  river-ui:
+    image: ghcr.io/riverqueue/riverui:latest
+    container_name: river-ui
+    environment:
+      DATABASE_URL: postgres://river:river@river-postgres/river
+    ports:
+      - "8076:8080"
+
+
+  river-postgres:
+     image: postgres:14.19
+     container_name: river-postgres
+     environment:
+       POSTGRES_USER: river
+       POSTGRES_PASSWORD: river
+       POSTGRES_DB: river
+       TZ: Asia/Taipei
+     ports:
+       - "5445:5432"
+     volumes:
+       - river_pg_data:/var/lib/postgresql/data
+
+volumes:
+  river_pg_data:
+    driver: local
+
+
+#  nats:
+#    image: nats:latest
+#    container_name: go_lab_nats
+#    ports:
+#      - "4222:4222"     # 客戶端連線
+#      - "8222:8222"     # 管理介面 (Monitoring)
+#    command: >
+#      -js
+#      -DV
+#      -m 8222
+#    volumes:
+#      - nats-data:/data
+#
+#volumes:
+#  nats-data:
+#    driver: local
+
+
+#  rabbit:
+#    image: heidiks/rabbitmq-delayed-message-exchange:latest
+#    environment:
+#      - RABBITMQ_DEFAULT_USER=bob
+#      - RABBITMQ_DEFAULT_PASS=bob
+#    ports:
+#      - "5672:5672"
+#      - "15672:15672"
+
+#services:
+#  rabbitmq:
+#    image: rabbitmq:latest
+#    container_name: go.lab.rabbitmq
+#    restart: always
+#    ports:
+#      - "5672:5672"
+#      - "15672:15672"
+#    environment:
+#      RABBITMQ_DEFAULT_USER: bob
+#      RABBITMQ_DEFAULT_PASS: bob
+#    configs:
+#      - source: rabbitmq-plugins
+#        target: /etc/rabbitmq/enabled_plugins
+#    volumes:
+#      - rabbitmq-lib:/var/lib/rabbitmq/
+#      - rabbitmq-log:/var/log/rabbitmq
+#
+#configs:
+#  rabbitmq-plugins:
+#    content: "[rabbitmq_management]."
+#
+#volumes:
+#  rabbitmq-lib:
+#    driver: local
+#  rabbitmq-log:
+#    driver: local
+
+#  rabbitmq console: guest
